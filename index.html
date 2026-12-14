@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudentBudget | Personal Finance Manager</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-icon">K</span><div><strong>StudentBudget</strong><small>PERSONAL FINANCE</small></div></div>
+      <nav>
+        <button class="nav-link active" data-page="dashboard">▦ <span>Dashboard</span></button>
+        <button class="nav-link" data-page="transactions">⇄ <span>Transactions</span></button>
+        <button class="nav-link" data-page="budget">▤ <span>Budget planning</span></button>
+        <button class="nav-link" data-page="savings">◎ <span>Savings goals</span></button>
+        <button class="nav-link" data-page="reports">▥ <span>Reports</span></button>
+      </nav>
+      <div class="side-note"><strong>Smart money tip</strong><p>Record every transaction to understand where your money goes.</p></div>
+      <div class="sidebar-bottom">Student finance made simple</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow">PERSONAL FINANCE MANAGER</p><h1 id="page-title">Dashboard</h1></div>
+        <div class="top-actions"><span class="currency">Currency: KSh</span><button class="primary" id="quick-add">+ Add transaction</button></div>
+      </header>
+
+      <section class="page active" id="dashboard">
+        <div class="welcome"><div><h2>Welcome to your money overview</h2><p>Track income, manage expenses and work towards your savings goals.</p></div><span class="welcome-mark">KSh</span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-label">Total income</span><strong id="total-income">KSh 0.00</strong><small class="positive">Money received</small></article>
+          <article class="stat-card"><span class="stat-label">Total expenses</span><strong id="total-expenses">KSh 0.00</strong><small class="muted">Money spent</small></article>
+          <article class="stat-card"><span class="stat-label">Available balance</span><strong id="balance">KSh 0.00</strong><small class="positive">Income minus expenses</small></article>
+          <article class="stat-card"><span class="stat-label">Savings targets</span><strong id="goal-total">KSh 0.00</strong><small class="muted">Total target amount</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel"><div class="panel-heading"><div><h3>Spending by category</h3><p>Your expense distribution</p></div></div><div class="chart-wrap"><canvas id="expenseChart"></canvas><p id="empty-chart" class="empty-hint">Add expenses to see your chart.</p></div></article>
+          <article class="panel"><div class="panel-heading"><div><h3>Budget progress</h3><p>How much of your planned budget is used</p></div><button class="text-button" data-go="budget">Manage</button></div><div id="dashboard-budgets" class="progress-list"></div></article>
+        </div>
+        <article class="panel"><div class="panel-heading"><div><h3>Recent transactions</h3><p>Your latest income and expenses</p></div><button class="text-button" data-go="transactions">View all</button></div><div class="table-scroll"><table><thead><tr><th>Description</th><th>Category</th><th>Date</th><th>Type</th><th>Amount</th></tr></thead><tbody id="recent-table"></tbody></table></div></article>
+      </section>
+
+      <section class="page" id="transactions">
+        <div class="section-intro"><div><h2>Transactions</h2><p>Record money received and daily expenditure.</p></div><button class="primary" id="show-transaction-form">+ New transaction</button></div>
+        <form class="panel form-grid hidden" id="transaction-form">
+          <label>Description<input id="description" required maxlength="60" placeholder="e.g. Monthly allowance"></label>
+          <label>Amount (KSh)<input id="amount" type="number" min="1" step="0.01" required placeholder="e.g. 2500"></label>
+          <label>Type<select id="type"><option value="income">Income</option><option value="expense">Expense</option></select></label>
+          <label>Category<select id="category"><option>Allowance</option><option>Employment</option><option>Business</option><option>Food</option><option>Transport</option><option>Accommodation</option><option>Learning</option><option>Entertainment</option><option>Other</option></select></label>
+          <label>Date<input id="date" type="date" required></label>
+          <div class="form-actions"><button class="primary" type="submit">Save transaction</button><button class="secondary" type="button" id="cancel-transaction">Cancel</button></div>
+        </form>
+        <article class="panel"><div class="panel-heading"><div><h3>Transaction history</h3><p>All your recorded transactions</p></div><input class="search" id="transaction-search" placeholder="Search transactions..."></div><div class="table-scroll"><table><thead><tr><th>Description</th><th>Category</th><th>Date</th><th>Type</th><th>Amount</th><th>Action</th></tr></thead><tbody id="transactions-table"></tbody></table></div></article>
+      </section>
+
+      <section class="page" id="budget">
+        <div class="section-intro"><div><h2>Budget planning</h2><p>Set spending limits for different categories.</p></div></div>
+        <form class="panel inline-form" id="budget-form"><label>Category<select id="budget-category"><option>Food</option><option>Transport</option><option>Accommodation</option><option>Learning</option><option>Entertainment</option><option>Other</option></select></label><label>Budget limit (KSh)<input id="budget-limit" type="number" min="1" step="0.01" required placeholder="e.g. 5000"></label><button class="primary" type="submit">Save budget</button></form>
+        <div id="budget-list" class="budget-grid"></div>
+      </section>
+
+      <section class="page" id="savings">
+        <div class="section-intro"><div><h2>Savings management</h2><p>Create a target and monitor your progress.</p></div></div>
+        <form class="panel inline-form" id="goal-form"><label>Goal name<input id="goal-name" required maxlength="45" placeholder="e.g. New laptop"></label><label>Target amount (KSh)<input id="goal-target" type="number" min="1" step="0.01" required placeholder="e.g. 30000"></label><label>Amount saved (KSh)<input id="goal-saved" type="number" min="0" step="0.01" value="0"></label><button class="primary" type="submit">Add savings goal</button></form>
+        <div id="goals-list" class="budget-grid"></div>
+      </section>
+
+      <section class="page" id="reports">
+        <div class="section-intro"><div><h2>Reports and summaries</h2><p>Review your financial activity and export your records.</p></div><div><button class="secondary" id="export-csv">Download CSV</button> <button class="primary" id="print-report">Print report</button></div></div>
+        <div class="stats-grid"><article class="stat-card"><span class="stat-label">Income recorded</span><strong id="report-income">KSh 0.00</strong></article><article class="stat-card"><span class="stat-label">Expenses recorded</span><strong id="report-expenses">KSh 0.00</strong></article><article class="stat-card"><span class="stat-label">Net balance</span><strong id="report-balance">KSh 0.00</strong></article><article class="stat-card"><span class="stat-label">Transactions</span><strong id="report-count">0</strong></article></div>
+        <article class="panel"><h3>Financial summary</h3><p id="report-summary" class="summary-text">Your financial summary will appear here once you record transactions.</p></article>
+      </section>
+      <footer>StudentBudget · A student financial literacy demonstration system · Data is saved in this browser.</footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
