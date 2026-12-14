@@ -1,9 +1,6 @@
-STUDENTBUDGET - SETUP GUIDE
+STUDENTBUDGET 
 
-1. Extract the StudentBudgetSystem folder.
-2. Open the folder in Visual Studio Code.
-3. Open index.html in a browser, or use the VS Code Live Server extension.
-4. Add income, expenses, budgets and savings goals.
+1. Add income, expenses, budgets and savings goals.
 
 FEATURES
 - Income and expense recording
